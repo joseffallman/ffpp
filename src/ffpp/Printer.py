@@ -327,6 +327,9 @@ class Printer(object):
             total = int(re_result.group(2))
             percent = done * 100 / total if total else 0.0
             self._print_percent.value = round(min(percent, 100.0), 1)
+        else:
+            # The last value is kept, show why it doesn't change.
+            LOG.debug("Unexpected progress response: %r", response)
 
         # Print layer and total layer.
         re_result = self._print_layer.regex.search(response)

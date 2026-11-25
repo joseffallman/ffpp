@@ -21,6 +21,7 @@ from tests.const_NetworkResponse import (
     RESPONSE_sendSetTemperature,
     RESPONSE_sendStatusRequest,
     RESPONSE_sendStatusRequest2,
+    RESPONSE_sendStatusRequestPadded,
     RESPONSE_sendTempRequest,
     RESPONSE_sendTempRequest2,
     RESPONSE_sendTempRequestTwoExtruders,
@@ -291,6 +292,20 @@ class test_PrinterClass(unittest.IsolatedAsyncioTestCase):
 
         # Assert
         self.assertEqual(self.printer.print_percent, 46.1)
+
+    async def test_getPaddedStatus_getStrippedValues(self):
+        # Arrage
+        self.mock_net().sendStatusRequest. \
+            return_value = RESPONSE_sendStatusRequestPadded
+
+        # Act
+        await self.printer.update()
+
+        # Assert
+        self.assertEqual(self.printer.machine_status, "BUILDING_FROM_SD")
+        self.assertEqual(self.printer.move_mode, "MOVING")
+        self.assertEqual(self.printer.led, True)
+        self.assertEqual(self.printer.job_file, "My Box.gx")
 
     async def test_getProgressBytes_getPercent(self):
         # Arrage

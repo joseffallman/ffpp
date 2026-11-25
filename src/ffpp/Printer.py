@@ -244,7 +244,7 @@ class Printer(object):
         for field in dataField:
             re_result = field.regex.search(response)
             if re_result:
-                field.value = re_result.group(1)
+                field.value = re_result.group(1).strip()
 
     async def update(self, disconnect=True):
         if not self.connected:
@@ -286,7 +286,8 @@ class Printer(object):
         for field in dataField:
             re_result = field.regex.search(response)
             if re_result:
-                field.value = re_result.group(1)
+                # Padding would break comparisons like status == "READY".
+                field.value = re_result.group(1).strip()
 
     def _parseTemperatures(self, response: str):
         """

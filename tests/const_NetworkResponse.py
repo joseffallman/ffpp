@@ -133,3 +133,15 @@ RESPONSE_sendGetFileNamesWithFiles = [
     b'::\xa3\xa3\x00\x00\x00\x0c/data/box.gx'
     b'::\xa3\xa3\x00\x00\x00\x0d/data/cube.gx',
 ]
+
+# StatusRequest with padded values.
+RESPONSE_sendStatusRequestPadded = (
+    'CMD M119 Received.\r\n'
+    'Endstop: X-max:0 Y-max:0 Z-max:0\r\n'
+    'MachineStatus: BUILDING_FROM_SD \r\n'
+    'MoveMode: MOVING \r\n'
+    'Status: S:1 L:0 J:0 F:0\r\n'
+    'LED: 1 \r\n'
+    'CurrentFile: My Box.gx \r\n'
+    'ok\r\n'
+)

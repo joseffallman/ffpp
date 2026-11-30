@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import sys
 
 
 from ffpp.Printer import Printer
@@ -78,7 +79,8 @@ async def update_and_print(myPrinter: Printer):
 
 if __name__ == "__main__":
     try:
-        asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+        if sys.platform == "win32":
+            asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
         asyncio.run(main())
     except KeyboardInterrupt:
         pass

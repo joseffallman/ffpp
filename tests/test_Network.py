@@ -5,9 +5,7 @@ from unittest import mock
 import asyncio
 
 from src.ffpp.Network import Network
-
-PRINTER_IP = "192.168.20.41"
-PRINTER_PORT = 8899
+from tests.const_MyPrinterIP import PRINTER_IP, PRINTER_PORT
 
 
 class TestNetworkClass(unittest.IsolatedAsyncioTestCase):
@@ -207,6 +205,7 @@ class TestNetworkCommunicateWithPrinter(unittest.IsolatedAsyncioTestCase):
         self.assertTrue("CMD M24 Received" in response,
                         "Wrong message from printer.")
 
+    @unittest.skip("Only run this test manually")
     async def test_abortPrint_expectedResult(self):
         # Arrange
         net = Network(PRINTER_IP)
@@ -225,7 +224,7 @@ class TestNetworkCommunicateWithPrinter(unittest.IsolatedAsyncioTestCase):
         net = Network(PRINTER_IP)
 
         # Act
-        #success = await net.sendMessage('~M129\r\n')
+        # success = await net.sendMessage('~M129\r\n')
         success = await net.sendSetLedState(0)
         response = net.responseData
 

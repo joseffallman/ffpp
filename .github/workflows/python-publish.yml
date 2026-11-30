@@ -24,7 +24,7 @@ jobs:
         run: |
           TAG_VERSION="${GITHUB_REF#refs/tags/}"
           TAG_VERSION="${TAG_VERSION#v}"
-          VERSION=$(grep '^version\s*=' setup.cfg | head -n1 | sed 's/version\s*=\s*//' | tr -d '\n')
+          VERSION=$(grep '^version\s*=' setup.cfg | head -n1 | sed 's/version\s*=\s*//' | tr -d '\r\n')
           echo "Tag version: $TAG_VERSION"
           echo "setup.cfg version: $VERSION"
           if [ "$TAG_VERSION" != "$VERSION" ]; then
